@@ -44,7 +44,7 @@
   "engines": {
     "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
   },
-  "packageManager": "npm@12.2.1",
+  "packageManager": "npm@12.2.3",
   "examples": {
     "MyAtmosphere Single Device Measurements Example": "examples/single-device-flow.json",
     "MyAtmosphere Multiple Devices Measurements Example": "examples/multiple-devices-flow.json",

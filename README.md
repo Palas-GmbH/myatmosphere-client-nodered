@@ -7,16 +7,19 @@ A Node-RED node for subscribing to real-time device measurements from MyAtmosphe
 ## Development
 
 All development and demo configurations use the same locked source image: Node-RED
-5.0.9, Node.js 24.22.0 LTS and npm 12.2.1. Demo now exercises this checkout's client
+5.0.10, Node.js 24.23.0 LTS and npm 12.2.3. Demo now exercises this checkout's client
 instead of installing a separately published `@latest` package. Node-RED 5 is the
 sole qualification target. The obsolete Node-RED 3 startup configuration is retired;
 existing saved flow directories remain untouched.
 Back up existing Node-RED data before first starting the newer runtime. Local
 qualification uses an empty disposable user directory, never existing flows or credentials.
 
-Use `.nvmrc` and the declared package manager for host commands. The runtime lock
-also updates Node-RED's private npm CLI. npm 12.2.1 still bundles the moderate
-`GHSA-rxp7-6hxx-x8q5` advisory; do not describe the complete runtime audit as clean.
+On Windows, use `fnm use` from the repository root to select the Node version
+in `.nvmrc`. Use the npm version declared in `packageManager`. To refresh the
+private lockfile, run `npm update --ignore-scripts` in `runtime` so npm can
+resolve its bundled dependencies. The private runtime audit still reports
+advisories in npm's bundled `glob`, `minimatch` and `tar`, and in the Node-RED
+registry's `tar` 7.x dependency.
 
 Folder `scripts` contains several PowerShell scripts for running Node-RED in a docker container on the locally.
 

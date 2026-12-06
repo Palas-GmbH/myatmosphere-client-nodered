@@ -46,7 +46,7 @@ jobs:
           cache-dependency-path: src/node-red-myatmosphere/package-lock.json
 
       - name: Select repository npm
-        run: npm install --global npm@12.2.1 --ignore-scripts --no-audit --no-fund
+        run: npm install --global npm@12.2.3 --ignore-scripts --no-audit --no-fund
 
       - name: Verify tag matches package version
         shell: bash
@@ -110,7 +110,7 @@ jobs:
           registry-url: https://registry.npmjs.org
 
       - name: Select repository npm
-        run: npm install --global npm@12.2.1 --ignore-scripts --no-audit --no-fund
+        run: npm install --global npm@12.2.3 --ignore-scripts --no-audit --no-fund
 
       - name: Download verified package
         uses: actions/download-artifact@v8

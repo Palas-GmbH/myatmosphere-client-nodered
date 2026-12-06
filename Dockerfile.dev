@@ -1,11 +1,11 @@
-FROM node:24.22.0-alpine3.24@sha256:44fce696f38ba8c987c4db89954051000bbd05ffd8d8659ba15ed4a8602e937f AS node-lts
-FROM nodered/node-red:5.0.9-24-minimal@sha256:db4067af09d4ecdf1ff1eb1cf80e3ec2ad0504c68d1d47a36c8e8b4ebb9fa055
+FROM node:24.23.0-alpine3.24@sha256:da569d43a16b0fb87cfd57abdbf55e8bf7175a19683ebca4328bbddb68061a4c AS node-lts
+FROM nodered/node-red:5.0.10-24-minimal@sha256:a708670129c72ea50d48a6f31bee2f7f8fc61bd0502807e68e861db878e3d111
 
 # Keep Node and both npm copies current even when the upstream image predates a patch.
 ENV PATH="/usr/local/bin:${PATH}"
 COPY --from=node-lts /usr/local/bin/node /usr/local/bin/node
 USER root
-RUN npm install --global npm@12.2.1 --cache /tmp/npm-root-cache --ignore-scripts --no-audit --no-fund \
+RUN npm install --global npm@12.2.3 --cache /tmp/npm-root-cache --ignore-scripts --no-audit --no-fund \
     && npm cache clean --cache /tmp/npm-root-cache --force
 USER node-red
 COPY --chown=node-red:node-red runtime/package*.json /usr/src/node-red/

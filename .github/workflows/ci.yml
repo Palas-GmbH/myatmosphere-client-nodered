@@ -4,6 +4,10 @@ on:
   pull_request:
     paths:
       - "src/node-red-myatmosphere/**"
+      - "runtime/**"
+      - ".nvmrc"
+      - "Dockerfile.dev"
+      - ".dockerignore"
       - ".github/workflows/ci.yml"
       - ".github/workflows/publish.yml"
       - "tests/**"
@@ -12,6 +16,10 @@ on:
     branches: [main]
     paths:
       - "src/node-red-myatmosphere/**"
+      - "runtime/**"
+      - ".nvmrc"
+      - "Dockerfile.dev"
+      - ".dockerignore"
       - ".github/workflows/ci.yml"
       - ".github/workflows/publish.yml"
       - "tests/**"
@@ -38,13 +46,19 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
-          cache-dependency-path: src/node-red-myatmosphere/package-lock.json
+          cache-dependency-path: |
+            src/node-red-myatmosphere/package-lock.json
+            runtime/package-lock.json
 
       - name: Select repository npm
-        run: npm install --global npm@12.2.1 --ignore-scripts --no-audit --no-fund
+        run: npm install --global npm@12.2.3 --ignore-scripts --no-audit --no-fund
 
       - name: Install locked dependencies
         run: npm ci
+
+      - name: Install locked runtime dependencies
+        working-directory: runtime
+        run: npm ci --omit=dev --ignore-scripts --no-audit --no-fund
 
       - name: Run package smoke
         id: repository-tests
